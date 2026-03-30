@@ -3,6 +3,8 @@ library(tidyverse)
 
 auk_set_awk_path("C:/cygwin64/bin/gawk.exe", overwrite = TRUE)
 
+
+#download data from ebird, unzip x2, and store it on t-drive. 
 ebd_dir <- "T:/lab-white-ernest/alexanderblochel/ebd_relFeb-2026/ebd_relFeb-2026/"
 f_in <- file.path(ebd_dir, "ebd_relFeb-2026.txt")
 
@@ -39,10 +41,16 @@ for (species in species_list) {
   
   saveRDS(ebird_data, paste0("data/", file_name, "_us.rds"))
   
-  cat("\n✓ Completed:", species, "\n")
+  cat("\n Completed:", species, "\n")
   cat("  Observations:", nrow(ebird_data), "\n\n")
   
   gc()
 }
 
-cat("\n🎉 All species downloaded!\n")
+cat("\n All species downloaded!\n")
+cat("Time:", format(Sys.time(), "%H:%M:%S"), "\n")
+
+
+
+
+#might be a faster way of doing this.... 
