@@ -4,7 +4,12 @@ library(tidyverse)
 auk_set_awk_path("C:/cygwin64/bin/gawk.exe", overwrite = TRUE)
 
 
+#setup ebird account and acquire API 
 #download data from ebird, unzip x2, and store it on t-drive. 
+#run this code to filter out the wanted species
+
+
+
 ebd_dir <- "T:/lab-white-ernest/alexanderblochel/ebd_relFeb-2026/ebd_relFeb-2026/"
 f_in <- file.path(ebd_dir, "ebd_relFeb-2026.txt")
 
@@ -16,7 +21,7 @@ species_list <- c(
   "woosto",   # Wood Stork
   "whiibi"    # White Ibis
 )
-
+# 
 dir.create("data", showWarnings = FALSE)
 
 for (species in species_list) {
